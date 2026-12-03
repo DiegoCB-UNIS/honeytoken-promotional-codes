@@ -1,0 +1,153 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PromoSec | Validación</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <header class="topbar">
+        <a class="brand" href="/">
+            <span class="brand-icon">P</span>
+            <span>PROMOSEC</span>
+        </a>
+        <span class="system-tag">SISTEMA {{ sistema }}</span>
+    </header>
+
+    <main class="main-container">
+
+        <section class="hero">
+            <div class="eyebrow">PLATAFORMA EXPERIMENTAL</div>
+            <h1>Validación de códigos<br><span>promocionales</span></h1>
+            <p>
+                Ingrese su código promocional para comprobar su validez
+                dentro de nuestra plataforma.
+            </p>
+        </section>
+
+        <section class="validation-card">
+
+            <div class="card-heading">
+                <div>
+                    <span class="section-label">CONFIGURACIÓN EXPERIMENTAL</span>
+                    <h2>Seleccionar sistema</h2>
+                </div>
+            </div>
+
+            <div class="system-selector">
+
+                <form method="POST" action="/seleccionar-sistema">
+                    <button
+                        type="submit"
+                        name="sistema"
+                        value="A"
+                        class="system-button {% if sistema == 'A' %}selected{% endif %}">
+                        Sistema A
+                    </button>
+                </form>
+
+                <form method="POST" action="/seleccionar-sistema">
+                    <button
+                        type="submit"
+                        name="sistema"
+                        value="B"
+                        class="system-button {% if sistema == 'B' %}selected{% endif %}">
+                        Sistema B
+                    </button>
+                </form>
+
+            </div>
+
+            <div class="system-description">
+                {% if sistema == 'A' %}
+                    <strong>Sistema A — Detección convencional</strong>
+                    <p>
+                        Analiza la frecuencia de solicitudes y la cantidad
+                        de códigos diferentes dentro de una ventana de 60 segundos.
+                    </p>
+                {% else %}
+                    <strong>Sistema B — Detección convencional + Honeytokens</strong>
+                    <p>
+                        Incorpora la detección convencional y el registro
+                        de eventos cuando se interactúa con códigos señuelo.
+                    </p>
+                {% endif %}
+            </div>
+
+            <div class="card-heading">
+                <div>
+                    <span class="section-label">SERVICIO DE VALIDACIÓN</span>
+                    <h2>Verificar código</h2>
+                </div>
+                <div class="status-indicator">
+                    <span class="status-dot"></span>
+                    Disponible
+                </div>
+            </div>
+
+            <form method="POST" action="/">
+                <label for="codigo">Código promocional</label>
+
+                <div class="input-wrapper">
+                    <span class="input-symbol">#</span>
+                    <input
+                        type="text"
+                        id="codigo"
+                        name="codigo"
+                        placeholder="Ej. PROMO100"
+                        maxlength="40"
+                        autocomplete="off"
+                        required
+                    >
+                </div>
+
+                <button type="submit" class="primary-button">
+                    Validar código <span>→</span>
+                </button>
+            </form>
+
+            {% if mensaje %}
+            <div class="result-message {{ mensaje_tipo }}" role="status">
+                {{ mensaje }}
+            </div>
+            {% endif %}
+
+            <div class="privacy-note">
+                <span>🔒</span>
+                La validación se realiza en un entorno experimental.
+            </div>
+
+        </section>
+
+        <section class="info-grid">
+
+            <article class="info-card">
+                <div class="info-icon blue">✓</div>
+                <h3>Validación segura</h3>
+                <p>Comprobación de códigos promocionales registrados.</p>
+            </article>
+
+            <article class="info-card">
+                <div class="info-icon purple">⌁</div>
+                <h3>Monitoreo experimental</h3>
+                <p>Registro de solicitudes y eventos de seguridad.</p>
+            </article>
+
+        </section>
+
+        <a class="monitor-link" href="/monitor">
+            Abrir panel de monitoreo del operador →
+        </a>
+
+    </main>
+
+    <footer>
+        <span>PROMOSEC · Proyecto experimental de ciberseguridad</span>
+        <span>UNIS · 2026</span>
+    </footer>
+
+</body>
+</html>

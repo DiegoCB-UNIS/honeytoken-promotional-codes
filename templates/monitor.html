@@ -1,0 +1,141 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PromoSec | Monitor</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <header class="topbar">
+        <a class="brand" href="/">
+            <span class="brand-icon">P</span>
+            <span>PROMOSEC</span>
+        </a>
+        <span class="system-tag">SISTEMA {{ sistema }}</span>
+    </header>
+
+    <main class="dashboard">
+        <div class="dashboard-heading">
+            <div>
+                <div class="eyebrow">CENTRO DE OPERACIONES</div>
+                <h1>Monitor de seguridad</h1>
+                <p>Resumen de actividad de la sesión actual.</p>
+            </div>
+            <a href="/" class="secondary-button">← Volver a validación</a>
+        </div>
+
+        <div class="system-banner">
+            <div>
+                <span class="section-label">CONFIGURACIÓN ACTIVA</span>
+                <h2>Sistema {{ sistema }}</h2>
+                <p>
+                    {% if sistema == "A" %}
+                    Detección convencional basada en comportamiento.
+                    {% else %}
+                    Detección convencional complementada con Honeytokens.
+                    {% endif %}
+                </p>
+            </div>
+            <span class="system-badge">ACTIVO</span>
+        </div>
+
+        <section class="stats-grid">
+            <article class="stat-card">
+                <span class="stat-label">Solicitudes registradas</span>
+                <strong>{{ datos.intentos }}</strong>
+                <span class="stat-description">En esta sesión</span>
+            </article>
+
+            <article class="stat-card">
+                <span class="stat-label">Alertas convencionales</span>
+                <strong>{{ datos.alertas_convencionales }}</strong>
+                <span class="stat-description">Reglas de comportamiento</span>
+            </article>
+
+            <article class="stat-card">
+                <span class="stat-label">Eventos Honeytoken</span>
+                <strong>{{ datos.eventos_honeytoken }}</strong>
+                <span class="stat-description">Interacciones con señuelos</span>
+            </article>
+        </section>
+
+        <section class="table-card">
+            <div class="table-heading">
+                <div>
+                    <span class="section-label">REGISTRO DE ACTIVIDAD</span>
+                    <h2>Últimos intentos</h2>
+                </div>
+                <span class="live-label">
+                    <span class="status-dot"></span> Datos registrados
+                </span>
+            </div>
+
+            {% if datos.eventos %}
+            <div class="table-scroll">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Fecha y hora (UTC)</th>
+                            <th>Código ingresado</th>
+                            <th>Resultado</th>
+                            <th>Alerta convencional</th>
+                            <th>Honeytoken</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for evento in datos.eventos %}
+                        <tr>
+                            <td>{{ evento[0] }}</td>
+                            <td class="code-cell">{{ evento[1] }}</td>
+                            <td>
+                                {% if evento[2] == "valid" %}
+                                <span class="table-badge success">Válido</span>
+                                {% else %}
+                                <span class="table-badge neutral">Inválido</span>
+                                {% endif %}
+                            </td>
+                            <td>
+                                {% if evento[3] %}
+                                <span class="table-badge warning">Activada</span>
+                                {% else %}
+                                <span class="muted">No</span>
+                                {% endif %}
+                            </td>
+                            <td>
+                                {% if evento[4] %}
+                                <span class="table-badge danger">Detectado</span>
+                                {% else %}
+                                <span class="muted">No</span>
+                                {% endif %}
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            {% else %}
+            <div class="empty-state">
+                <div class="empty-icon">⌁</div>
+                <h3>Sin actividad registrada</h3>
+                <p>Ingrese un código en la pantalla de validación para comenzar.</p>
+                <a href="/" class="primary-button small-button">Ir a validación</a>
+            </div>
+            {% endif %}
+        </section>
+
+        <p class="dashboard-note">
+            Vista experimental local. Los datos corresponden a la sesión
+            del navegador actual; no representan un monitoreo global.
+        </p>
+    </main>
+
+    <footer>
+        <span>PROMOSEC · Proyecto experimental de ciberseguridad</span>
+        <span>UNIS · 2026</span>
+    </footer>
+
+</body>
+</html>
